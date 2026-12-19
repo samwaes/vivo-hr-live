@@ -1,4 +1,5 @@
 import asyncio
+from .zones import DEFAULT_MAX, zone_attributes
 import logging
 from contextlib import suppress
 from bleak import BleakClient
@@ -28,10 +29,12 @@ class LivePulse(SensorEntity):
     _attr_icon = "mdi:heart-pulse"
     _attr_native_unit_of_measurement = "bpm"
     _attr_state_class = SensorStateClass.MEASUREMENT
-    _attr_extra_state_attributes = {"vivo_hr_source": "ble_gatt"}
+
 
     def __init__(self, entry):
         self.entry = entry
+        self.maximum = entry.options.get("max_hr", DEFAULT_MAX)
+        self._attr_extra_state_attributes = zone_attributes(None, self.maximum)
         self.address = entry.data["address"]
         self._attr_unique_id = entry.entry_id
 
@@ -51,6 +54,7 @@ class LivePulse(SensorEntity):
             return
         self._attr_available = value is not None
         self._attr_native_value = value
+        self._attr_extra_state_attributes = zone_attributes(value, self.maximum)
         self.async_write_ha_state()
 
     async def listen(self):

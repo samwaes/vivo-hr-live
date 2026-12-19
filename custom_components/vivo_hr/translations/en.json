@@ -1,1 +1,28 @@
-{"config":{"step":{"user":{"title":"Vivo HR Live","description":"Choose your watch while broadcasting heart rate.","data":{"address":"Heart rate monitor"}}},"abort":{"single":"Remove the existing entry before switching watches.","no_device":"Disconnect Chrome, broadcast heart rate near the active proxy, wait 20 seconds and retry.","already_configured":"Already paired."}}}
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vivo HR Live",
+        "description": "Choose your watch while broadcasting heart rate.",
+        "data": {
+          "address": "Heart rate monitor"
+        }
+      }
+    },
+    "abort": {
+      "single": "Remove the existing entry before switching watches.",
+      "no_device": "Disconnect Chrome, broadcast heart rate near the active proxy, wait 20 seconds and retry.",
+      "already_configured": "Already paired."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "% Max. HR",
+        "data": {
+          "max_hr": "Maximum heart rate (bpm)"
+        }
+      }
+    }
+  }
+}
